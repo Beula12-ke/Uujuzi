@@ -1,0 +1,15 @@
+unit: home-page
+bindings:
+  - type: route-declaration
+    name: "Next.js App Router GET /"
+    source_loc: "app/page.tsx:37"
+    target: "HomePage"
+    must_appear_in_target: true
+    notes: "The default export from app/page.tsx is resolved as the root route."
+  - type: convention
+    name: "Next.js Link navigation"
+    source_loc: "app/page.tsx:45"
+    target: "Link components"
+    must_appear_in_target: true
+    notes: "Internal navigation targets and trade query encoding must remain visible to callers."
+runtime_config: []

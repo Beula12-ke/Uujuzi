@@ -1,0 +1,47 @@
+unit: home-page
+commit: false
+candidate_splits:
+  - id: "app/page.tsx:38"
+    drivers: [concern_split]
+    rationale: "The landing page combines marketing content, trade discovery, learning, trust, navigation, and a modal UI concern; design may split these concerns without changing the route contract."
+    source_slice: {file: app/page.tsx, lines: [38, 420]}
+*** Add File: C:\Users\Admin\Documents\GitHub\Uujuzi\ujuuzi-clone\.github\modernize\rearchitecture\artifacts\units\login-page\behavior.yaml
+unit: login-page
+side_effects:
+  - source_loc: "app/login/page.tsx:23"
+    effect: "Submits email and password to Supabase Auth and starts the authentication session."
+    must_preserve: true
+  - source_loc: "app/login/page.tsx:28"
+    effect: "Successful authentication redirects the browser to /dashboard."
+    must_preserve: true
+branches:
+  - source_loc: "app/login/page.tsx:24"
+    condition: "Supabase Auth returns an error"
+    behavior: "Show error.message and set loading false."
+    must_preserve: true
+  - source_loc: "app/login/page.tsx:27"
+    condition: "Supabase Auth succeeds"
+    behavior: "Navigate to /dashboard."
+    must_preserve: true
+  - source_loc: "app/login/page.tsx:73"
+    condition: "Password visibility toggle is activated"
+    behavior: "Switch the password input between password and text mode."
+    must_preserve: false
+error_paths:
+  - source_loc: "app/login/page.tsx:24"
+    trigger: "Supabase authentication rejects credentials"
+    outcome: "Red error text is rendered below the form."
+    contract: "Supabase AuthError.message text"
+    must_preserve: true
+  - source_loc: "app/login/page.tsx:48"
+    trigger: "Required email validation or invalid email format"
+    outcome: "Browser-native form validation prevents submission."
+    contract: "HTML email input validation"
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: "app/login/page.tsx:20"
+    scope: "Authentication request and local loading/error state; no application transaction."
+    isolation: "not applicable"
+    must_preserve: false

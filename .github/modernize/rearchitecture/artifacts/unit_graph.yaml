@@ -1,0 +1,27 @@
+units:
+  - name: home-page
+    trigger: page
+    trigger_detail: "GET /"
+    source_anchors:
+      - path: app/page.tsx
+        line: 37
+    exported_signature:
+      - method: "JSX.Element HomePage()"
+        source_loc: "app/page.tsx:37"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs: []
+  - name: login-page
+    trigger: page
+    trigger_detail: "GET /login"
+    source_anchors:
+      - path: app/login/page.tsx
+        line: 7
+    exported_signature:
+      - method: "JSX.Element LoginPage()"
+        source_loc: "app/login/page.tsx:7"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs: []

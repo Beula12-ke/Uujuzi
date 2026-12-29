@@ -1,0 +1,33 @@
+contracts:
+  - name: login credential submission
+    unit: login-page
+    type: sdk
+    stability: frozen
+    source_loc: "app/login/page.tsx:14"
+    contract:
+      method: "supabase.auth.signInWithPassword"
+      path: "Supabase Auth"
+      request: "{ email: string, password: string }"
+      response: "{ data: AuthResponse, error: AuthError | null }"
+      error: "AuthError.message rendered in the login page"
+      auth: "NEXT_PUBLIC_SUPABASE_ANON_KEY"
+    target_contract:
+      method: "Preserve email/password sign-in call and equal Supabase Auth response handling"
+      notes: "On success redirect to /dashboard; on failure keep the page mounted and show error.message."
+    semantic_divergence: []
+  - name: home navigation links
+    unit: home-page
+    type: rest
+    stability: must_preserve
+    source_loc: "app/page.tsx:53"
+    contract:
+      method: "GET"
+      path: "/, /login, /signup, /workers, /learn, /pricing, /how-it-works, /trust, /privacy, /terms, /help"
+      request: "Optional /workers trade query parameter"
+      response: "Next.js page navigation"
+      error: "No explicit fallback or 404 handling in this page"
+      auth: "Public"
+    target_contract:
+      method: "Preserve Next.js navigation targets and /workers?trade=<trade> query form with URI encoding"
+      notes: "The route /dashboard is also required by the login success redirect."
+    semantic_divergence: []

@@ -1,0 +1,27 @@
+unit: login-page
+bindings:
+  - type: route-declaration
+    name: "Next.js App Router GET /login"
+    source_loc: "app/login/page.tsx:7"
+    target: "LoginPage"
+    must_appear_in_target: true
+    notes: "The default export from app/login/page.tsx is resolved as the login route."
+  - type: di-registration
+    name: "createBrowserClient"
+    source_loc: "app/login/page.tsx:14"
+    target: "Supabase browser client"
+    must_appear_in_target: true
+    notes: "Creates a browser Supabase client for password authentication."
+runtime_config:
+  - key: "NEXT_PUBLIC_SUPABASE_URL"
+    source_loc: "app/login/page.tsx:15"
+    source: env
+    default_value: "none"
+    must_appear_in_target: true
+    notes: "Supabase project URL required by the browser client."
+  - key: "NEXT_PUBLIC_SUPABASE_ANON_KEY"
+    source_loc: "app/login/page.tsx:16"
+    source: env
+    default_value: "none"
+    must_appear_in_target: true
+    notes: "Public Supabase anonymous key required by the browser client."

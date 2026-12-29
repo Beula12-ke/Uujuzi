@@ -1,0 +1,21 @@
+# Project Structure
+
+- Project type: frontend
+- Root framework: Next.js App Router
+- Source layers:
+  - `app/`: routes and root layout
+  - `app/page.tsx`: public marketing and landing page
+  - `app/login/page.tsx`: client-side credential login page
+  - `app/layout.tsx`: shared document and font shell
+  - `public/`: static assets
+- Entry points:
+  - `app/layout.tsx:1`
+  - `app/page.tsx:37`
+  - `app/login/page.tsx:7`
+- Functional areas:
+  - Worker onboarding and trade discovery
+  - Skills learning and certificates
+  - Trust and reputation messaging
+  - Authentication
+  - Pricing and navigation
+- Generated/vendor directories: `node_modules/` and `.next/` are excluded from source anchors.

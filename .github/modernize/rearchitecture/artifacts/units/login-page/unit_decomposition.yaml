@@ -1,0 +1,7 @@
+unit: login-page
+commit: false
+candidate_splits:
+  - id: "app/login/page.tsx:20"
+    drivers: [concern_split, nfr_split]
+    rationale: "Credential submission, Supabase integration, loading/error state, and password field behavior are combined in one client component; design may separate authentication integration if it affects boundaries."
+    source_slice: {file: app/login/page.tsx, lines: [20, 29]}

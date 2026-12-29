@@ -1,0 +1,25 @@
+unit: home-page
+side_effects:
+  - source_loc: "app/page.tsx:38"
+    effect: "Opening the AI tutor modal toggles local React UI state."
+    must_preserve: false
+  - source_loc: "app/page.tsx:152"
+    effect: "Selecting a trade navigates to /workers with an encoded trade query parameter."
+    must_preserve: true
+branches:
+  - source_loc: "app/page.tsx:105"
+    condition: "User chooses the AI Tutor / Ask Mwanga AI action"
+    behavior: "The page sets aiOpen true and renders the AI tutor modal."
+    must_preserve: true
+  - source_loc: "app/page.tsx:405"
+    condition: "User closes the AI tutor modal"
+    behavior: "The page sets aiOpen false and removes the modal."
+    must_preserve: false
+error_paths: []
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "app/page.tsx:38"
+    scope: "No data transaction; state is local to the client component."
+    isolation: "not applicable"
+    must_preserve: false
