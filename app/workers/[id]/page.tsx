@@ -1,13 +1,12 @@
 import React from "react";
-import { createClient } from "@supabase/supabase-js";
+import { createClient } from "@/lib/supabase/server";
 import { MapPin, Star, BadgeCheck, Phone } from "lucide-react";
+import Link from "next/link";
+import { BookingForm } from "@/components/BookingForm";
 
 export default async function WorkerProfilePage({ params }: { params: { id: string } }) {
   const id = params.id;
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+  const supabase = await createClient();
 
   const { data: worker } = await supabase.from("profiles").select("*").eq("id", id).single();
   const { data: reviews } = await supabase.from("reviews").select("*").eq("worker_id", id);
@@ -44,6 +43,15 @@ export default async function WorkerProfilePage({ params }: { params: { id: stri
 
           <h3 className="mb-2 font-bold text-lg">About</h3>
           <p className="mb-6 text-sm text-[#6B6058] line-clamp-3">{worker.bio || "Skilled professional available for work."}</p>
+
+          <BookingForm workerId={worker.id} workerName={worker.full_name} trade={worker.trade} />
+
+          <Link
+            href={`/workers/${worker.id}/print`}
+            className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-black/10 bg-white py-3 text-sm font-bold text-[#1E1B18]"
+          >
+            Download / Print Profile
+          </Link>
 
           <h3 className="mb-2 font-bold text-lg">Recent Reviews</h3>
           <div className="space-y-3 mb-6">

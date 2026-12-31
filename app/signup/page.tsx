@@ -1,8 +1,9 @@
 "use client";
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Mail, Lock, Eye, EyeOff, Phone, User, Briefcase } from "lucide-react";
-import { createBrowserClient } from "@supabase/ssr";
+import { createClient } from "@/lib/supabase/client";
 
 const TRADES = [
   "Fundi", "Electrician", "Mechanic", "Mason", "Tailor",
@@ -10,39 +11,43 @@ const TRADES = [
 ];
 
 export default function SignupPage() {
+  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [role, setRole] = useState<"worker" | "client">("worker");
   const [trade, setTrade] = useState("Fundi");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
-  const supabase = createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+  const supabase = createClient();
 
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
     setError("");
 
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        data: { full_name: fullName, phone, trade },
+        data: { full_name: fullName, phone, trade: role === "client" ? "Client" : trade, role },
       },
     });
 
     if (error) {
       setError(error.message);
       setLoading(false);
-    } else {
-      window.location.href = "/dashboard";
+      return;
     }
+
+    if (!data.session) {
+      router.push("/pending-approval");
+      return;
+    }
+    router.push("/dashboard");
+    router.refresh();
   }
 
   return (
@@ -101,6 +106,21 @@ export default function SignupPage() {
           </div>
 
           <div>
+            <label className="block text-sm font-semibold text-[#1E1B18]">Account Type</label>
+            <div className="mt-1.5 grid grid-cols-2 gap-3">
+              <button type="button" onClick={() => setRole("worker")}
+                className={`rounded-xl border py-3 text-sm font-bold transition ${role === "worker" ? "border-[#E86C2C] bg-[#FDF0D5] text-[#B45309]" : "border-black/10 bg-white text-[#6B6058]"}`}>
+                I offer services
+              </button>
+              <button type="button" onClick={() => setRole("client")}
+                className={`rounded-xl border py-3 text-sm font-bold transition ${role === "client" ? "border-[#E86C2C] bg-[#FDF0D5] text-[#B45309]" : "border-black/10 bg-white text-[#6B6058]"}`}>
+                I need services
+              </button>
+            </div>
+          </div>
+
+          {role === "worker" && (
+          <div>
             <label className="block text-sm font-semibold text-[#1E1B18]">Your Trade</label>
             <div className="relative mt-1.5">
               <Briefcase className="absolute left-3.5 top-3.5 h-5 w-5 text-gray-400" />
@@ -115,6 +135,7 @@ export default function SignupPage() {
               </select>
             </div>
           </div>
+          )}
 
           <div>
             <label className="block text-sm font-semibold text-[#1E1B18]">Password</label>
